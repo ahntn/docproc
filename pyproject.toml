@@ -7,7 +7,14 @@ authors = [
     { name = "Anh Nguyen", email = "nathann.dev@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "pydantic>=2",
+    "pydantic-settings>=2.16.4",
+    "pypdf>=7.3.0",
+    "python-docx>=1.2.0",
+]
 
 [project.scripts]
 docproc = "docproc:main"
@@ -15,3 +22,10 @@ docproc = "docproc:main"
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
