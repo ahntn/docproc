@@ -1,0 +1,53 @@
+name: invoice
+version: "1.0"
+description: "Standard vendor invoice"
+
+fields:
+  - name: invoice_number
+    type: string
+    required: true
+    description: "Invoice identifier, e.g. INV-2024-001"
+
+  - name: issue_date
+    type: date
+    required: true
+    description: "Date the invoice was issued (ISO 8601, e.g. 2024-01-15)"
+
+  - name: due_date
+    type: date
+    required: false
+    description: "Payment due date (ISO 8601)"
+
+  - name: vendor_name
+    type: string
+    required: true
+    description: "Name of the vendor or supplier"
+
+  - name: total_amount
+    type: decimal
+    required: true
+    description: "Total amount due including tax"
+
+  - name: currency
+    type: string
+    required: false
+    description: "ISO 4217 currency code, e.g. USD, EUR"
+
+  - name: line_items
+    type: array
+    required: false
+    description: "Individual line items on the invoice"
+    items:
+      - name: description
+        type: string
+      - name: quantity
+        type: integer
+      - name: unit_price
+        type: decimal
+      - name: subtotal
+        type: decimal
+
+validations:
+  - line_items_sum_equals_total
+  - dates_are_valid
+  - currency_is_valid
