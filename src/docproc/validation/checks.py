@@ -1,0 +1,47 @@
+from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass
+class FieldResult:
+    value: object
+    confidence: float = 1.0
+    needs_review: bool = False
+    reason: str = ""
+
+
+DATE_FIELDS = {"issue_date", "due_date"}
+
+
+def check_dates_are_valid(fields: dict) -> dict[str, FieldResult]:
+    results = {}
+
+    for field_name in DATE_FIELDS:
+        value = fields.get(field_name)
+        if value is None:
+            continue
+        try:
+            date.fromisoformat(value)
+            results[field_name] = FieldResult(value=value)
+        except ValueError:
+            results[field_name] = FieldResult(value=value, confidence=0.0, needs_review=True, reason="Invalid date")
+
+    return results
+
+
+def check_line_items_sum(fields: dict) -> dict[str, FieldResult]:
+    """
+        If line_items and total_amount are both present,
+        verify that sum of line_items[].subtotal == total_amount.
+        If they don't match, mark total_amount needs_review.
+        """
+    results = {}
+    line_items = fields.get("line_items")
+    total_amount = fields.get("total_amount")
+
+    if line_items is not None and total_amount is not None:
+        sub_total = sum(item["subtotal"] for item in line_items)
+        if abs(total_amount - sub_total) > 0.01:
+            results["total_amount"] = FieldResult(value=total_amount, needs_review=True, reason="Total amount needs review")
+
+    return results
