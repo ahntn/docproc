@@ -409,7 +409,7 @@ body {
 
 .field-warning {
   font-size: 11px;
-  color: #d97706;
+  color: var(--amber-txt);
   margin-top: 5px;
   display: flex;
   align-items: flex-start;
@@ -458,6 +458,10 @@ body {
 @keyframes backdrop-fade {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer        { animation: none; }
+  .drawer-backdrop { animation: none; }
 }
 
 /* ── Confirm modal ───────────────────────────────────────────── */

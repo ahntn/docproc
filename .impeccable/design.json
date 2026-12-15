@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T00:00:00Z",
+  "title": "Design System: docproc",
+  "extensions": {
+    "colorMeta": {
+      "ground":        { "role": "neutral",   "displayName": "Ground",          "canonical": "#f7f7f5", "tonalRamp": ["#1a1a18", "#2e2e2b", "#46453f", "#5e5d55", "#7d7c72", "#a3a299", "#cac9c2", "#f7f7f5"] },
+      "surface":       { "role": "neutral",   "displayName": "Surface",         "canonical": "#ffffff", "tonalRamp": ["#1a1a1a", "#2e2e2e", "#464646", "#5e5e5e", "#7d7d7d", "#a3a3a3", "#cecece", "#ffffff"] },
+      "shell":         { "role": "primary",   "displayName": "Shell Black",     "canonical": "#111827", "tonalRamp": ["#06080f", "#111827", "#1f2d45", "#2d4160", "#3d5a80", "#6b8bb0", "#a4bdd4", "#d7e4f0"] },
+      "shell-raised":  { "role": "primary",   "displayName": "Shell Raised",    "canonical": "#1f2937", "tonalRamp": ["#080d12", "#1f2937", "#2d3f52", "#3c556d", "#526e8a", "#7898b3", "#a9c3d6", "#ddeaf4"] },
+      "amber":         { "role": "secondary", "displayName": "Signal Amber",    "canonical": "#f59e0b", "tonalRamp": ["#3d2600", "#7a4c00", "#b87000", "#d98c00", "#f59e0b", "#fbbf24", "#fde68a", "#fffbeb"] },
+      "amber-bg":      { "role": "secondary", "displayName": "Amber Background","canonical": "#fffbeb", "tonalRamp": ["#3d2600", "#7a4c00", "#b87000", "#d98c00", "#f59e0b", "#fbbf24", "#fde68a", "#fffbeb"] },
+      "amber-border":  { "role": "secondary", "displayName": "Amber Border",    "canonical": "#fde68a", "tonalRamp": ["#3d2600", "#7a4c00", "#b87000", "#d98c00", "#f59e0b", "#fbbf24", "#fde68a", "#fffbeb"] },
+      "amber-text":    { "role": "secondary", "displayName": "Amber Text",      "canonical": "#92400e", "tonalRamp": ["#3d1500", "#7a2900", "#a83a00", "#c2500a", "#92400e", "#c47c3a", "#e9b87a", "#fef3c7"] },
+      "green":         { "role": "tertiary",  "displayName": "Signal Green",    "canonical": "#10b981", "tonalRamp": ["#022b1e", "#04543a", "#077a54", "#0a9e6c", "#10b981", "#34d399", "#6ee7b7", "#d1fae5"] },
+      "green-bg":      { "role": "tertiary",  "displayName": "Green Background","canonical": "#d1fae5", "tonalRamp": ["#022b1e", "#04543a", "#077a54", "#0a9e6c", "#10b981", "#34d399", "#6ee7b7", "#d1fae5"] },
+      "green-text":    { "role": "tertiary",  "displayName": "Green Text",      "canonical": "#065f46", "tonalRamp": ["#011a13", "#033828", "#065f46", "#0a9e6c", "#10b981", "#34d399", "#6ee7b7", "#d1fae5"] },
+      "red":           { "role": "error",     "displayName": "System Error Red","canonical": "#ef4444", "tonalRamp": ["#3a0a0a", "#7a1414", "#b02020", "#d43030", "#ef4444", "#f87171", "#fca5a5", "#fee2e2"] },
+      "text-primary":  { "role": "neutral",   "displayName": "Text Primary",    "canonical": "#111827", "tonalRamp": ["#06080f", "#111827", "#1f2937", "#374151", "#6b7280", "#9ca3af", "#d1d5db", "#f9fafb"] },
+      "text-secondary":{ "role": "neutral",   "displayName": "Text Secondary",  "canonical": "#374151", "tonalRamp": ["#06080f", "#111827", "#1f2937", "#374151", "#6b7280", "#9ca3af", "#d1d5db", "#f9fafb"] },
+      "text-tertiary": { "role": "neutral",   "displayName": "Text Tertiary",   "canonical": "#6b7280", "tonalRamp": ["#06080f", "#111827", "#1f2937", "#374151", "#6b7280", "#9ca3af", "#d1d5db", "#f9fafb"] },
+      "text-muted":    { "role": "neutral",   "displayName": "Text Muted",      "canonical": "#9ca3af", "tonalRamp": ["#06080f", "#111827", "#1f2937", "#374151", "#6b7280", "#9ca3af", "#d1d5db", "#f9fafb"] },
+      "border":        { "role": "neutral",   "displayName": "Border",          "canonical": "#e5e7eb", "tonalRamp": ["#1a1c1f", "#343840", "#4f5560", "#6b7280", "#9ca3af", "#d1d5db", "#e5e7eb", "#f9fafb"] },
+      "border-subtle": { "role": "neutral",   "displayName": "Border Subtle",   "canonical": "#f3f4f6", "tonalRamp": ["#1a1c1f", "#343840", "#4f5560", "#6b7280", "#9ca3af", "#d1d5db", "#e5e7eb", "#f3f4f6"] }
+    },
+    "typographyMeta": {
+      "title":   { "displayName": "Title",   "purpose": "Drawer filenames, dropzone instruction. Appears only where a named artifact needs a header." },
+      "body":    { "displayName": "Body",    "purpose": "Log row filenames (500 weight), extract/save button labels, drawer body text. Primary reading size." },
+      "label":   { "displayName": "Label",   "purpose": "Section headers (NEW EXTRACTION, RECENT EXTRACTIONS), field card labels, status badge text. All uppercase with letter-spacing." },
+      "caption": { "displayName": "Caption", "purpose": "Dropzone sub-label, Browse button label. Supporting copy below primary elements." },
+      "meta":    { "displayName": "Meta",    "purpose": "Timestamps, row counts, drawer meta line, topbar chip, status badge text." }
+    },
+    "shadows": [
+      { "name": "hover-lift",      "value": "0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05)", "purpose": "Log row hover state only. Signals interactivity without lifting at rest." },
+      { "name": "drawer-edge",     "value": "-4px 0 24px rgba(0,0,0,.08)",                           "purpose": "Left edge of the review drawer. Provides spatial separation from overlaid log." },
+      { "name": "drawer-backdrop", "value": "rgba(17,24,39,.25)",                                    "purpose": "Semi-transparent overlay behind the drawer. Uses shell color at low alpha." }
+    ],
+    "motion": [
+      { "name": "drawer-slide-in", "value": "translateX(100%) to translateX(0), 0.2s ease",          "purpose": "Drawer entrance. Fast lateral slide from right edge." },
+      { "name": "backdrop-fade",   "value": "opacity 0 to 1, 0.2s ease",                             "purpose": "Backdrop fade concurrent with drawer entrance." },
+      { "name": "button-opacity",  "value": "opacity 0.15s",                                         "purpose": "All button hover states. Uniform, minimal." }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Shell-black fill. Used for Extract, Save corrections, Browse files. Never an accent color.",
+      "html": "<button class=\"ds-btn-primary\">Save corrections</button>",
+      "css": ".ds-btn-primary { font-size: 13px; font-weight: 600; color: #fff; background: var(--shell, #111827); padding: 9px 24px; border-radius: 6px; border: none; cursor: pointer; transition: opacity 0.15s; } .ds-btn-primary:hover:not(:disabled) { opacity: 0.85; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Stroke-only button for secondary actions (Close, Cancel, Clear). Pairs with primary in drawer action rows.",
+      "html": "<button class=\"ds-btn-ghost\">Close</button>",
+      "css": ".ds-btn-ghost { font-size: 12px; font-weight: 600; color: var(--text-2, #374151); background: var(--surface, #ffffff); border: 1px solid var(--border, #e5e7eb); padding: 6px 14px; border-radius: 6px; cursor: pointer; } .ds-btn-ghost:hover { background: var(--border-2, #f3f4f6); }"
+    },
+    {
+      "name": "Topbar",
+      "kind": "nav",
+      "refersTo": "shell",
+      "description": "Shell-black navigation bar. Logo left, model chip right. 48px height, sticky.",
+      "html": "<nav class=\"ds-topbar\"><span class=\"ds-topbar-logo\">docproc</span><span class=\"ds-topbar-sep\"></span><span class=\"ds-topbar-chip\">invoice schema</span></nav>",
+      "css": ".ds-topbar { height: 48px; background: var(--shell, #111827); display: flex; align-items: center; padding: 0 24px; gap: 16px; } .ds-topbar-logo { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 0.07em; text-transform: uppercase; } .ds-topbar-sep { flex: 1; } .ds-topbar-chip { font-size: 11px; color: var(--text-3, #6b7280); background: var(--shell-2, #1f2937); padding: 4px 10px; border-radius: 4px; }"
+    },
+    {
+      "name": "Log Row — Default",
+      "kind": "custom",
+      "refersTo": "log-row",
+      "description": "The core extraction record. Status dot → filename → status badge → timestamp → action button.",
+      "html": "<div class=\"ds-log-row\"><span class=\"ds-status-dot ds-dot-passed\"></span><span class=\"ds-log-name\">invoice_q3_2026.pdf</span><span class=\"ds-log-status ds-status-passed\">passed</span><span class=\"ds-log-time\">3 min ago</span><span class=\"ds-log-action\">View</span></div>",
+      "css": ".ds-log-row { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--surface, #ffffff); border: 1px solid var(--border-2, #f3f4f6); border-radius: 7px; cursor: pointer; transition: border-color 0.12s, box-shadow 0.12s; } .ds-log-row:hover { border-color: var(--border, #e5e7eb); box-shadow: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05); } .ds-status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; } .ds-dot-passed { background: var(--green, #10b981); } .ds-dot-flagged { background: var(--amber, #f59e0b); } .ds-dot-loading { background: var(--border-2, #f3f4f6); } .ds-log-name { flex: 1; font-size: 13px; font-weight: 500; color: var(--text-1, #111827); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-log-status { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; } .ds-status-passed { background: var(--green-bg, #d1fae5); color: var(--green-txt, #065f46); } .ds-status-flagged { background: var(--amber-bg, #fffbeb); color: var(--amber-txt, #92400e); border: 1px solid var(--amber-bdr, #fde68a); } .ds-status-loading { background: var(--border-2, #f3f4f6); color: var(--text-3, #6b7280); } .ds-log-time { font-size: 11px; color: var(--text-4, #9ca3af); flex-shrink: 0; width: 72px; text-align: right; } .ds-log-action { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 5px; flex-shrink: 0; border: 1px solid var(--border, #e5e7eb); background: var(--surface, #ffffff); color: var(--text-2, #374151); cursor: pointer; }"
+    },
+    {
+      "name": "Log Row — Flagged",
+      "kind": "custom",
+      "refersTo": "log-row-flagged",
+      "description": "Amber-tinted row variant. The entire row shifts to amber-bg; border shifts to amber-border. Action button also gains amber tint.",
+      "html": "<div class=\"ds-log-row ds-log-row-flagged\"><span class=\"ds-status-dot ds-dot-flagged\"></span><span class=\"ds-log-name\">invoice_missing_date.pdf</span><span class=\"ds-log-status ds-status-flagged\">2 flags</span><span class=\"ds-log-time\">just now</span><span class=\"ds-log-action ds-review-action\">Review</span></div>",
+      "css": ".ds-log-row-flagged { border-color: var(--amber-bdr, #fde68a); background: var(--amber-bg, #fffbeb); } .ds-log-row-flagged:hover { border-color: #fbbf24; } .ds-review-action { color: var(--amber-txt, #92400e); background: var(--amber-bg, #fffbeb); border-color: var(--amber-bdr, #fde68a); }"
+    },
+    {
+      "name": "Field Card — Flagged",
+      "kind": "card",
+      "refersTo": "field-card-flagged",
+      "description": "Flagged invoice field in the review drawer. Amber fill, correction input with amber stroke, inline warning text.",
+      "html": "<div class=\"ds-field-card ds-field-flagged\"><div class=\"ds-field-label\">Issue Date</div><div class=\"ds-field-value\">2026-13-01</div><div class=\"ds-field-warning\">⚠ Invalid date format: expected YYYY-MM-DD</div><input class=\"ds-field-input\" value=\"2026-13-01\" /></div>",
+      "css": ".ds-field-card { background: var(--surface, #ffffff); border: 1px solid var(--border, #e5e7eb); border-radius: 7px; padding: 12px 14px; } .ds-field-flagged { border-color: var(--amber-bdr, #fde68a); background: var(--amber-bg, #fffbeb); } .ds-field-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3, #6b7280); margin-bottom: 4px; } .ds-field-flagged .ds-field-label { color: var(--amber-txt, #92400e); } .ds-field-value { font-size: 14px; font-weight: 500; color: var(--text-1, #111827); } .ds-field-warning { font-size: 11px; color: #d97706; margin-top: 5px; display: flex; align-items: flex-start; gap: 4px; } .ds-field-input { margin-top: 8px; width: 100%; height: 34px; font-size: 13px; color: var(--text-1, #111827); background: var(--surface, #ffffff); border: 1px solid #fbbf24; border-radius: 5px; padding: 0 10px; outline: none; } .ds-field-input:focus { border-color: #f59e0b; box-shadow: 0 0 0 2px #fef3c7; }"
+    },
+    {
+      "name": "Status Dot",
+      "kind": "custom",
+      "refersTo": "log-row",
+      "description": "The signature 8×8px circle. Gray (processing), amber (flagged), green (passed). First signal in every log row.",
+      "html": "<div style=\"display:flex;gap:12px;align-items:center;\"><span class=\"ds-dot ds-dot-loading\"></span><span class=\"ds-dot ds-dot-flagged\"></span><span class=\"ds-dot ds-dot-passed\"></span></div>",
+      "css": ".ds-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; } .ds-dot-loading { background: #f3f4f6; } .ds-dot-flagged { background: #f59e0b; } .ds-dot-passed { background: #10b981; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Signal Log",
+    "overview": "docproc is a minimal workstation built for signal clarity — the developer equivalent of a clean instrument panel. The near-white ground (#f7f7f5) is not decorative warmth; it is a neutral field that lets the two semantic accents (amber, green) carry the entire information weight of the interface. Everything else runs in dark slate or neutral grey. The experience is deliberately dense and unhurried by decoration: drop a file, watch the log row settle, correct if needed, confirm it's clean.\n\nThe shell (#111827) anchors authority at the top and in primary buttons. It is not an accent; it is the structural material of the interface. Amber (#f59e0b) means something is unresolved. Green (#10b981) means it passed. These two signals are mutually exclusive on any given row or card and they never appear for decorative purposes.\n\nThe type scale is small and compressed: 13px body, 11px uppercase labels with letter-spacing. This density fits a developer tool where the user processes many rows quickly and needs to scan rather than read.",
+    "keyCharacteristics": [
+      "Near-flat surfaces with one ambient hover shadow",
+      "Semantic color is the only chromatic signal — no decorative palette",
+      "Dense 13px body / 11px label type scale; uppercase labels with letter-spacing throughout",
+      "740px centered content column with a 480px right-side review drawer",
+      "Signature element: 8px status dot that fills amber (flagged) or green (passed)"
+    ],
+    "rules": [
+      { "name": "The Two-Accent Rule",    "body": "Amber and green are the only chromatic accents in the interface. Amber means unresolved; green means confirmed clean. No third accent exists, and neither color appears for decorative or branding purposes.", "section": "colors" },
+      { "name": "The Shell Default Rule", "body": "Primary actions use shell black (#111827) as button background — not an accent color. The shell runs the interface; accents annotate data quality only.", "section": "colors" },
+      { "name": "The Red-Last Rule",      "body": "Red appears only on system errors (network, upload, validation). It is never used for field warnings; those use amber. A red surface means the system failed, not the data.", "section": "colors" },
+      { "name": "The Uppercase Label Rule","body": "Every section heading and field label is 11px 600-weight uppercase with 0.07–0.09em letter-spacing. No section heading uses title case or a larger size.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule","body": "Surfaces carry no shadow at rest. Shadow appears only as a state response — hover on log rows, the drawer edge — never as ambient decoration.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use shell black (#111827) as the background for all primary action buttons — including 'Extract', 'Save corrections', and 'Browse files'.",
+      "Do use amber (#f59e0b) exclusively for validation failures and fields needing review. Amber means 'needs human attention.'",
+      "Do use the 11px uppercase label style (600 weight, 0.09em letter-spacing) for every section heading and every field label. Never use title case or a larger size for section headers.",
+      "Do keep the status dot as the leading element in log rows. Its semantic color (gray/amber/green) must always reflect the extraction's current state.",
+      "Do apply the flagged row treatment (amber-bg background + amber-border stroke) to both the log row and the field card simultaneously when a flag is present.",
+      "Do use the 740px centered column for all page content; the drawer overlays at 480px and does not compress the column."
+    ],
+    "donts": [
+      "Don't use amber or green as decorative colors, button fills, or brand accents. Both colors appear only as semantic extraction-state signals.",
+      "Don't introduce a third chromatic accent. The system is intentionally two-accent (amber + green); a third color breaks the signal contract.",
+      "Don't add shadows to surfaces at rest. The hover lift shadow on log rows is the only ambient elevation; structural surfaces (topbar, cards, drawer) define themselves with borders, not shadows.",
+      "Don't use red for field warnings or data quality issues. Red is reserved for system errors (network failures, API errors). Amber carries data quality signals.",
+      "Don't reduce the type scale below 11px or introduce a custom web font without reassessing the density grid. The system-UI stack and 13px/11px scale are co-designed.",
+      "Don't place the drawer beside the log in a split-pane layout. The drawer overlays the log and is dismissed to return to it; the two panels do not coexist at equal weight."
+    ]
+  }
+}
