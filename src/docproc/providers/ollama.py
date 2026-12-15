@@ -1,8 +1,11 @@
 import json
+import os
 
 import litellm
 
 from docproc.extraction.schema_loader import DocumentSchema
+
+_OLLAMA_BASE = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 
 
 class OllamaProvider:
@@ -20,7 +23,8 @@ class OllamaProvider:
         response = litellm.completion(
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
-            response_format={"type": "json_object"}
+            response_format={"type": "json_object"},
+            api_base=_OLLAMA_BASE,
         )
 
         result_text = response.choices[0].message.content

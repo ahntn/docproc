@@ -42,7 +42,8 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-storage = SQLiteBackend()
+import os
+storage = SQLiteBackend(path=os.environ.get("DB_PATH", "extractions.db"))
 
 
 @app.get("/v1/extractions", response_model=list[ExtractionResponse])
