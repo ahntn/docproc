@@ -21,4 +21,6 @@ def test_extract():
     data = extract("some text", schema, provider)
 
     assert provider.retry_counter == 1
+
+    print(data)
     assert data["issue_date__needs_review"] == False

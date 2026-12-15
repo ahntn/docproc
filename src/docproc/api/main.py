@@ -1,0 +1,87 @@
+import tempfile
+import uuid
+from datetime import UTC, datetime
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, UploadFile
+from pydantic import BaseModel
+
+from docproc.extraction.extractor import extract
+from docproc.extraction.schema_loader import load_schema
+from docproc.extraction.text import extract_text, extract_text_pdf
+from docproc.providers.ollama import OllamaProvider
+from docproc.storage.base import Extraction
+from docproc.storage.sqlite import SQLiteBackend
+
+
+class ExtractionResponse(BaseModel):
+    id: str
+    schema_name: str
+    filename: str
+    fields: dict
+    created_at: str
+
+
+class CorrectionRequest(BaseModel):
+    corrections: dict
+
+
+app = FastAPI(title="docproc", version="0.1.0")
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+storage = SQLiteBackend()
+
+
+@app.post("/v1/extractions", response_model=ExtractionResponse)
+async def create_extraction(file: UploadFile, schema_name: str):
+    content = await file.read()
+    filename = file.filename or "upload"
+
+    suffix = Path(filename).suffix.lower()
+    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
+        tmp.write(content)
+        tmp_path = Path(tmp.name)
+
+    if suffix == ".pdf":
+        text = extract_text_pdf(tmp_path)
+    else:
+        text = extract_text(tmp_path)
+
+    schema = load_schema(schema_name)
+    fields = extract(text, schema, OllamaProvider())
+
+    record = Extraction(
+        id=str(uuid.uuid4()),
+        schema_name=schema_name,
+        filename=filename,
+        fields=fields,
+        created_at=datetime.now(UTC).isoformat(),
+    )
+
+    storage.save(record)
+    return ExtractionResponse(**vars(record))
+
+
+@app.get("/v1/extractions/{id}", response_model=ExtractionResponse)
+def get_extraction(id: str):
+    record = storage.get(id)
+
+    if record is None:
+        raise HTTPException(status_code=404, detail="Extraction not found")
+
+    return ExtractionResponse(**vars(record))
+
+
+@app.patch("/v1/extractions/{id}", response_model=ExtractionResponse)
+def update_extraction(id: str, body: CorrectionRequest):
+    update = storage.update(id, body.corrections)
+
+    if update is None:
+        raise HTTPException(status_code=404, detail="Extraction not found")
+
+    return ExtractionResponse(**vars(update))
