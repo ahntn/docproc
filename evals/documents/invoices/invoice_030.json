@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2024-0030",
+  "issue_date": "2024-07-18",
+  "due_date": "2024-01-10",
+  "vendor_name": "Crestwood Services",
+  "total_amount": 8501.9,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Audit fees",
+      "quantity": 14,
+      "unit_price": 403.59,
+      "subtotal": 5650.26
+    },
+    {
+      "description": "Cloud hosting",
+      "quantity": 11,
+      "unit_price": 259.24,
+      "subtotal": 2851.64
+    }
+  ]
+}

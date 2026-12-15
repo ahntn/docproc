@@ -1,0 +1,40 @@
+{
+  "invoice_number": "INV-2024-0010",
+  "issue_date": "2024-10-07",
+  "due_date": "2024-03-12",
+  "vendor_name": "Lakeside Logistics",
+  "total_amount": 17064.23,
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Audit fees",
+      "quantity": 17,
+      "unit_price": 463.32,
+      "subtotal": 7876.44
+    },
+    {
+      "description": "Software license",
+      "quantity": 11,
+      "unit_price": 269.87,
+      "subtotal": 2968.57
+    },
+    {
+      "description": "Training session",
+      "quantity": 12,
+      "unit_price": 445.42,
+      "subtotal": 5345.04
+    },
+    {
+      "description": "Audit fees",
+      "quantity": 8,
+      "unit_price": 76.07,
+      "subtotal": 608.56
+    },
+    {
+      "description": "Cloud hosting",
+      "quantity": 3,
+      "unit_price": 88.54,
+      "subtotal": 265.62
+    }
+  ]
+}

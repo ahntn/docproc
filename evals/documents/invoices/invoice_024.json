@@ -1,0 +1,40 @@
+{
+  "invoice_number": "INV-2024-0024",
+  "issue_date": "2024-03-24",
+  "due_date": "2024-08-18",
+  "vendor_name": "Crestwood Services",
+  "total_amount": 8219.42,
+  "currency": "CAD",
+  "line_items": [
+    {
+      "description": "Hardware components",
+      "quantity": 1,
+      "unit_price": 100.34,
+      "subtotal": 100.34
+    },
+    {
+      "description": "Design services",
+      "quantity": 18,
+      "unit_price": 66.21,
+      "subtotal": 1191.78
+    },
+    {
+      "description": "Data processing",
+      "quantity": 19,
+      "unit_price": 298.64,
+      "subtotal": 5674.16
+    },
+    {
+      "description": "Design services",
+      "quantity": 5,
+      "unit_price": 68.82,
+      "subtotal": 344.1
+    },
+    {
+      "description": "Support contract",
+      "quantity": 2,
+      "unit_price": 454.52,
+      "subtotal": 909.04
+    }
+  ]
+}

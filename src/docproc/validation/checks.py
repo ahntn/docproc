@@ -40,8 +40,22 @@ def check_line_items_sum(fields: dict) -> dict[str, FieldResult]:
     total_amount = fields.get("total_amount")
 
     if line_items is not None and total_amount is not None:
-        sub_total = sum(item["subtotal"] for item in line_items)
-        if abs(total_amount - sub_total) > 0.01:
-            results["total_amount"] = FieldResult(value=total_amount, needs_review=True, reason="Total amount needs review")
+        try:
+            total_float = float(total_amount)
+            sub_total = sum(
+                float(item.get("subtotal") or item.get("amount") or 0)
+                for item in line_items
+                if isinstance(item, dict)
+            )
+            if abs(total_float - sub_total) > 0.01:
+                results["total_amount"] = FieldResult(
+                    value=total_amount, needs_review=True,
+                    reason="Line items do not sum to total"
+                )
+        except (TypeError, ValueError):
+            results["total_amount"] = FieldResult(
+                value=total_amount, needs_review=True,
+                reason="Could not validate total (type error)"
+            )
 
     return results

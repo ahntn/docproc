@@ -1,0 +1,16 @@
+{
+  "invoice_number": "INV-2024-0019",
+  "issue_date": "2024-02-19",
+  "due_date": "2024-04-19",
+  "vendor_name": "Harbor Digital",
+  "total_amount": 1737.8,
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Audit fees",
+      "quantity": 20,
+      "unit_price": 86.89,
+      "subtotal": 1737.8
+    }
+  ]
+}

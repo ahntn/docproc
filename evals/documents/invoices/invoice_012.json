@@ -1,0 +1,40 @@
+{
+  "invoice_number": "INV-2024-0012",
+  "issue_date": "2024-06-01",
+  "due_date": "2024-10-18",
+  "vendor_name": "Blue River Consulting",
+  "total_amount": 7100.43,
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Consulting hours",
+      "quantity": 8,
+      "unit_price": 53.24,
+      "subtotal": 425.92
+    },
+    {
+      "description": "Consulting hours",
+      "quantity": 8,
+      "unit_price": 80.33,
+      "subtotal": 642.64
+    },
+    {
+      "description": "Support contract",
+      "quantity": 11,
+      "unit_price": 81.89,
+      "subtotal": 900.79
+    },
+    {
+      "description": "Support contract",
+      "quantity": 9,
+      "unit_price": 351.04,
+      "subtotal": 3159.36
+    },
+    {
+      "description": "Audit fees",
+      "quantity": 18,
+      "unit_price": 109.54,
+      "subtotal": 1971.72
+    }
+  ]
+}

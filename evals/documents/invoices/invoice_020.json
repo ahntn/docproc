@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2024-0020",
+  "issue_date": "2024-09-11",
+  "due_date": "2024-05-07",
+  "vendor_name": "Pinecrest Media",
+  "total_amount": 4937.1,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Training session",
+      "quantity": 9,
+      "unit_price": 228.1,
+      "subtotal": 2052.9
+    },
+    {
+      "description": "Software license",
+      "quantity": 15,
+      "unit_price": 192.28,
+      "subtotal": 2884.2
+    }
+  ]
+}

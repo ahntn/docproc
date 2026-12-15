@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2024-0003",
+  "issue_date": "2024-04-15",
+  "due_date": "2024-10-09",
+  "vendor_name": "Harbor Digital",
+  "total_amount": 6208.79,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Hardware components",
+      "quantity": 14,
+      "unit_price": 203.11,
+      "subtotal": 2843.54
+    },
+    {
+      "description": "Design services",
+      "quantity": 7,
+      "unit_price": 480.75,
+      "subtotal": 3365.25
+    }
+  ]
+}

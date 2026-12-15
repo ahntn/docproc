@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2024-0001",
+  "issue_date": "2024-01-24",
+  "due_date": "2024-05-08",
+  "vendor_name": "Blue River Consulting",
+  "total_amount": 2365.2,
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Legal review",
+      "quantity": 4,
+      "unit_price": 354.51,
+      "subtotal": 1418.04
+    },
+    {
+      "description": "Consulting hours",
+      "quantity": 3,
+      "unit_price": 315.72,
+      "subtotal": 947.16
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "invoice_number": "INV-2024-0018",
+  "issue_date": "2024-03-02",
+  "due_date": "2024-09-03",
+  "vendor_name": "Lakeside Logistics",
+  "total_amount": 1611.6,
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Support contract",
+      "quantity": 20,
+      "unit_price": 80.58,
+      "subtotal": 1611.6
+    }
+  ]
+}

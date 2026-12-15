@@ -1,0 +1,40 @@
+{
+  "invoice_number": "INV-2024-0004",
+  "issue_date": "2024-02-13",
+  "due_date": "2024-02-12",
+  "vendor_name": "Blue River Consulting",
+  "total_amount": 10938.07,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Cloud hosting",
+      "quantity": 9,
+      "unit_price": 413.21,
+      "subtotal": 3718.89
+    },
+    {
+      "description": "Data processing",
+      "quantity": 18,
+      "unit_price": 106.17,
+      "subtotal": 1911.06
+    },
+    {
+      "description": "Audit fees",
+      "quantity": 3,
+      "unit_price": 298.42,
+      "subtotal": 895.26
+    },
+    {
+      "description": "Software license",
+      "quantity": 12,
+      "unit_price": 309.81,
+      "subtotal": 3717.72
+    },
+    {
+      "description": "Training session",
+      "quantity": 2,
+      "unit_price": 347.57,
+      "subtotal": 695.14
+    }
+  ]
+}

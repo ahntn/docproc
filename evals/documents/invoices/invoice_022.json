@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2024-0022",
+  "issue_date": "2024-05-04",
+  "due_date": "2024-02-24",
+  "vendor_name": "Meridian Tech Ltd.",
+  "total_amount": 3148.93,
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Support contract",
+      "quantity": 9,
+      "unit_price": 176.79,
+      "subtotal": 1591.11
+    },
+    {
+      "description": "Training session",
+      "quantity": 11,
+      "unit_price": 141.62,
+      "subtotal": 1557.82
+    }
+  ]
+}

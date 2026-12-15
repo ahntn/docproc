@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2024-0027",
+  "issue_date": "2024-06-21",
+  "due_date": "2024-09-13",
+  "vendor_name": "Crestwood Services",
+  "total_amount": 2353.29,
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Training session",
+      "quantity": 1,
+      "unit_price": 101.9,
+      "subtotal": 101.9
+    },
+    {
+      "description": "Training session",
+      "quantity": 6,
+      "unit_price": 311.27,
+      "subtotal": 1867.62
+    },
+    {
+      "description": "Data processing",
+      "quantity": 2,
+      "unit_price": 98.78,
+      "subtotal": 197.56
+    }
+  ]
+}

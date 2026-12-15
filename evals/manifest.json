@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "document": "documents/invoices/invoice_001.docx",
+    "ground_truth": "documents/invoices/invoice_001.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 2,
+    "document": "documents/invoices/invoice_002.pdf",
+    "ground_truth": "documents/invoices/invoice_002.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 3,
+    "document": "documents/invoices/invoice_003.docx",
+    "ground_truth": "documents/invoices/invoice_003.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 4,
+    "document": "documents/invoices/invoice_004.pdf",
+    "ground_truth": "documents/invoices/invoice_004.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 5,
+    "document": "documents/invoices/invoice_005.docx",
+    "ground_truth": "documents/invoices/invoice_005.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 6,
+    "document": "documents/invoices/invoice_006.pdf",
+    "ground_truth": "documents/invoices/invoice_006.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 7,
+    "document": "documents/invoices/invoice_007.docx",
+    "ground_truth": "documents/invoices/invoice_007.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 8,
+    "document": "documents/invoices/invoice_008.pdf",
+    "ground_truth": "documents/invoices/invoice_008.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 9,
+    "document": "documents/invoices/invoice_009.docx",
+    "ground_truth": "documents/invoices/invoice_009.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 10,
+    "document": "documents/invoices/invoice_010.pdf",
+    "ground_truth": "documents/invoices/invoice_010.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 11,
+    "document": "documents/invoices/invoice_011.docx",
+    "ground_truth": "documents/invoices/invoice_011.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 12,
+    "document": "documents/invoices/invoice_012.pdf",
+    "ground_truth": "documents/invoices/invoice_012.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 13,
+    "document": "documents/invoices/invoice_013.docx",
+    "ground_truth": "documents/invoices/invoice_013.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 14,
+    "document": "documents/invoices/invoice_014.pdf",
+    "ground_truth": "documents/invoices/invoice_014.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 15,
+    "document": "documents/invoices/invoice_015.docx",
+    "ground_truth": "documents/invoices/invoice_015.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 16,
+    "document": "documents/invoices/invoice_016.pdf",
+    "ground_truth": "documents/invoices/invoice_016.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 17,
+    "document": "documents/invoices/invoice_017.docx",
+    "ground_truth": "documents/invoices/invoice_017.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 18,
+    "document": "documents/invoices/invoice_018.pdf",
+    "ground_truth": "documents/invoices/invoice_018.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 19,
+    "document": "documents/invoices/invoice_019.docx",
+    "ground_truth": "documents/invoices/invoice_019.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 20,
+    "document": "documents/invoices/invoice_020.pdf",
+    "ground_truth": "documents/invoices/invoice_020.json",
+    "schema": "invoice",
+    "hard": false,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 21,
+    "document": "documents/invoices/invoice_021.docx",
+    "ground_truth": "documents/invoices/invoice_021.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": false,
+    "hard_type": "conflicting_total"
+  },
+  {
+    "id": 22,
+    "document": "documents/invoices/invoice_022.pdf",
+    "ground_truth": "documents/invoices/invoice_022.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 23,
+    "document": "documents/invoices/invoice_023.docx",
+    "ground_truth": "documents/invoices/invoice_023.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 24,
+    "document": "documents/invoices/invoice_024.pdf",
+    "ground_truth": "documents/invoices/invoice_024.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 25,
+    "document": "documents/invoices/invoice_025.docx",
+    "ground_truth": "documents/invoices/invoice_025.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": true,
+    "hard_type": "conflicting_total"
+  },
+  {
+    "id": 26,
+    "document": "documents/invoices/invoice_026.pdf",
+    "ground_truth": "documents/invoices/invoice_026.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 27,
+    "document": "documents/invoices/invoice_027.docx",
+    "ground_truth": "documents/invoices/invoice_027.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": false,
+    "hard_type": "conflicting_total"
+  },
+  {
+    "id": 28,
+    "document": "documents/invoices/invoice_028.pdf",
+    "ground_truth": "documents/invoices/invoice_028.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": true,
+    "hard_type": null
+  },
+  {
+    "id": 29,
+    "document": "documents/invoices/invoice_029.docx",
+    "ground_truth": "documents/invoices/invoice_029.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": false,
+    "hard_type": null
+  },
+  {
+    "id": 30,
+    "document": "documents/invoices/invoice_030.pdf",
+    "ground_truth": "documents/invoices/invoice_030.json",
+    "schema": "invoice",
+    "hard": true,
+    "inject": false,
+    "hard_type": null
+  }
+]

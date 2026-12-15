@@ -1,0 +1,40 @@
+{
+  "invoice_number": "INV-2024-0009",
+  "issue_date": "2024-05-18",
+  "due_date": "2024-01-22",
+  "vendor_name": "Lakeside Logistics",
+  "total_amount": 13508.93,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Design services",
+      "quantity": 9,
+      "unit_price": 395.87,
+      "subtotal": 3562.83
+    },
+    {
+      "description": "Hardware components",
+      "quantity": 4,
+      "unit_price": 182.08,
+      "subtotal": 728.32
+    },
+    {
+      "description": "Training session",
+      "quantity": 15,
+      "unit_price": 51.46,
+      "subtotal": 771.9
+    },
+    {
+      "description": "Legal review",
+      "quantity": 17,
+      "unit_price": 392.88,
+      "subtotal": 6678.96
+    },
+    {
+      "description": "Training session",
+      "quantity": 4,
+      "unit_price": 441.73,
+      "subtotal": 1766.92
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "invoice_number": "INV-2024-0002",
+  "issue_date": "2024-02-07",
+  "due_date": "2024-04-17",
+  "vendor_name": "Acme Supplies Co.",
+  "total_amount": 2510.64,
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Legal review",
+      "quantity": 18,
+      "unit_price": 139.48,
+      "subtotal": 2510.64
+    }
+  ]
+}

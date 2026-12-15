@@ -1,0 +1,40 @@
+{
+  "invoice_number": "INV-2024-0021",
+  "issue_date": "2024-08-20",
+  "due_date": "2024-10-04",
+  "vendor_name": "Acme Supplies Co.",
+  "total_amount": 17778.28,
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Hardware components",
+      "quantity": 7,
+      "unit_price": 277.65,
+      "subtotal": 1943.55
+    },
+    {
+      "description": "Support contract",
+      "quantity": 12,
+      "unit_price": 446.39,
+      "subtotal": 5356.68
+    },
+    {
+      "description": "Cloud hosting",
+      "quantity": 12,
+      "unit_price": 178.24,
+      "subtotal": 2138.88
+    },
+    {
+      "description": "Audit fees",
+      "quantity": 18,
+      "unit_price": 366.59,
+      "subtotal": 6598.62
+    },
+    {
+      "description": "Legal review",
+      "quantity": 17,
+      "unit_price": 53.52,
+      "subtotal": 909.84
+    }
+  ]
+}

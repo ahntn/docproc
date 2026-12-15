@@ -1,4 +1,4 @@
-.PHONY: test dev lint check-drift
+.PHONY: test dev lint check-drift eval generate-docs
 
 test:
 	uv run pytest -v
@@ -12,3 +12,9 @@ lint:
 
 check-drift:
 	bash scripts/check_client_drift.sh
+
+generate-docs:
+	uv run python evals/generate_docs.py
+
+eval:
+	uv run python evals/run.py

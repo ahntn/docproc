@@ -1,0 +1,40 @@
+{
+  "invoice_number": "INV-2024-0029",
+  "issue_date": "2024-06-14",
+  "due_date": "2024-02-22",
+  "vendor_name": "Greenfield Partners",
+  "total_amount": 15701.01,
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Software license",
+      "quantity": 11,
+      "unit_price": 348.52,
+      "subtotal": 3833.72
+    },
+    {
+      "description": "Data processing",
+      "quantity": 10,
+      "unit_price": 278.21,
+      "subtotal": 2782.1
+    },
+    {
+      "description": "Training session",
+      "quantity": 11,
+      "unit_price": 231.08,
+      "subtotal": 2541.88
+    },
+    {
+      "description": "Data processing",
+      "quantity": 18,
+      "unit_price": 107.28,
+      "subtotal": 1931.04
+    },
+    {
+      "description": "Hardware components",
+      "quantity": 13,
+      "unit_price": 354.79,
+      "subtotal": 4612.27
+    }
+  ]
+}

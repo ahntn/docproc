@@ -1,0 +1,16 @@
+{
+  "invoice_number": "INV-2024-0016",
+  "issue_date": "2024-07-16",
+  "due_date": "2024-08-07",
+  "vendor_name": "Meridian Tech Ltd.",
+  "total_amount": 1323.24,
+  "currency": "CAD",
+  "line_items": [
+    {
+      "description": "Data processing",
+      "quantity": 6,
+      "unit_price": 220.54,
+      "subtotal": 1323.24
+    }
+  ]
+}

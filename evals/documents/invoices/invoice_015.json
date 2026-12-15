@@ -1,0 +1,16 @@
+{
+  "invoice_number": "INV-2024-0015",
+  "issue_date": "2024-09-04",
+  "due_date": "2024-01-21",
+  "vendor_name": "Ironwood Group",
+  "total_amount": 1400.61,
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Support contract",
+      "quantity": 3,
+      "unit_price": 466.87,
+      "subtotal": 1400.61
+    }
+  ]
+}
