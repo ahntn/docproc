@@ -87,7 +87,7 @@ body {
 .dropzone {
   width: 100%;
   max-width: 740px;
-  height: 200px;
+  height: 220px;
   border: 2px dashed var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -291,6 +291,7 @@ body {
   inset: 0;
   background: rgba(17,24,39,.25);
   z-index: 50;
+  animation: backdrop-fade 0.2s ease;
 }
 
 .drawer {
@@ -306,6 +307,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  animation: drawer-slide-in 0.2s ease;
 }
 
 .drawer-head {
@@ -446,6 +448,16 @@ body {
   padding: 8px 12px;
   border-radius: 6px;
   margin-top: 4px;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────── */
+@keyframes drawer-slide-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes backdrop-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 /* ── Confirm modal ───────────────────────────────────────────── */

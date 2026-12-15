@@ -14,6 +14,7 @@ export const ExtractionReview = () => {
       <nav className="topbar">
         <span className="topbar-logo">docproc</span>
         <span className="topbar-sep" />
+        <span className="topbar-chip">invoice schema</span>
         <button
           type="button"
           className="btn-ghost"

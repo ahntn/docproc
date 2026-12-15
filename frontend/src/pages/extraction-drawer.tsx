@@ -23,7 +23,13 @@ const FieldCard = (props: FieldCardProps) => {
   return (
     <div className={`field-card${needsReview ? " flagged" : ""}`}>
       <div className="field-label">{label.replace(/_/g, " ")}</div>
-      <div className="field-value">{String(value ?? "—")}</div>
+      <div className="field-value">
+        {value === null || value === undefined
+          ? "—"
+          : typeof value === "object"
+            ? <pre style={{ fontSize: 12, whiteSpace: "pre-wrap", wordBreak: "break-word", margin: 0 }}>{JSON.stringify(value, null, 2)}</pre>
+            : String(value)}
+      </div>
       {needsReview && reason && (
         <div className="field-warning">⚠ {reason}</div>
       )}
@@ -179,7 +185,7 @@ export const ExtractionDrawer = (props: DrawerProps) => {
 
   const allFields = extraction
     ? Object.entries(extraction.fields).filter(
-        ([k]) => !k.endsWith("__needs_review") && !k.endsWith("__reason") && k !== "line_items",
+        ([k]) => !k.endsWith("__needs_review") && !k.endsWith("__reason"),
       )
     : [];
 
@@ -216,7 +222,13 @@ export const ExtractionDrawer = (props: DrawerProps) => {
               {allFields.map(([k, v]) => (
                 <div key={k} className="field-card">
                   <div className="field-label">{k.replace(/_/g, " ")}</div>
-                  <div className="field-value">{String(v ?? "—")}</div>
+                  <div className="field-value">
+                    {v === null || v === undefined
+                      ? "—"
+                      : typeof v === "object"
+                        ? <pre style={{ fontSize: 12, whiteSpace: "pre-wrap", wordBreak: "break-word", margin: 0 }}>{JSON.stringify(v, null, 2)}</pre>
+                        : String(v)}
+                  </div>
                 </div>
               ))}
             </>
