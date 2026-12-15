@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { createForm, field, object } from "actiform";
-import { useField, useSubmission } from "actiform/react";
+import { field, object } from "actiform";
+import { useField, useForm, useSubmission } from "actiform/react";
 import { Modal } from "react-winkit";
 import "react-winkit/styles.css";
 import { type Extraction, getExtraction, patchExtraction } from "../api/client";
@@ -13,12 +13,13 @@ type FieldRowProps = {
   currentValue: unknown;
   needsReview: boolean;
   reason: string;
-  node: ReturnType<typeof createForm>["child"] extends (k: string) => infer N ? N : never;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  node: any;
 };
 
 const FieldRow = (props: FieldRowProps) => {
   const { label, currentValue, needsReview, reason, node } = props;
-  const { value, onChange, onBlur, errors } = useField(node as Parameters<typeof useField>[0]);
+  const { value, onChange, onBlur, errors } = useField(node);
 
   return (
     <div className={`field-row${needsReview ? " flagged" : ""}`}>
@@ -50,8 +51,12 @@ type ConfirmProps = {
 const ConfirmModal = (props: ConfirmProps) => {
   const { isOpen, onConfirm, onCancel } = props;
   return (
-    <Modal isOpen={isOpen} onOpenChange={(open) => { if (!open) { onCancel(); } }} title="Submit corrections">
-      <p>Submit these corrections to the extraction? This will overwrite the current field values.</p>
+    <Modal
+      isOpen={isOpen}
+      onOpenChange={(open) => { if (!open) { onCancel(); } }}
+      title="Submit corrections"
+    >
+      <p>Submit these corrections? This will overwrite the current field values.</p>
       <div className="modal-actions">
         <button type="button" onClick={onConfirm}>Submit</button>
         <button type="button" className="secondary" onClick={onCancel}>Cancel</button>
@@ -79,32 +84,39 @@ export const ExtractionReview = () => {
       .catch((e: unknown) => setLoadError(e instanceof Error ? e.message : "Load failed"));
   }, [params.id]);
 
-  const flaggedFields = extraction
-    ? Object.keys(extraction.fields)
-        .filter((k) => k.endsWith("__needs_review") && extraction.fields[k] === true)
-        .map((k) => k.replace("__needs_review", ""))
-    : [];
-
-  const formShape = Object.fromEntries(
-    flaggedFields.map((name) => [
-      name,
-      field({ default: String(extraction?.fields[name] ?? "") }),
-    ]),
+  const flaggedFields = useMemo(
+    () =>
+      extraction
+        ? Object.keys(extraction.fields)
+            .filter((k) => k.endsWith("__needs_review") && extraction.fields[k] === true)
+            .map((k) => k.replace("__needs_review", ""))
+        : [],
+    [extraction],
   );
-  const form = createForm(object(formShape));
 
+  const formDefinition = useMemo(
+    () =>
+      object(
+        Object.fromEntries(
+          flaggedFields.map((name) => [
+            name,
+            field({ default: String(extraction?.fields[name] ?? "") }),
+          ]),
+        ),
+      ),
+    // Only rebuild when the set of flagged fields changes (extraction identity, not deep fields).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [flaggedFields.join(","), extraction?.id],
+  );
+
+  const form = useForm(formDefinition);
   const submission = useSubmission(form);
-
-  const handleSubmit = async () => {
-    setConfirmOpen(true);
-  };
 
   const handleConfirm = () => {
     setConfirmOpen(false);
     form.submit(async (values) => {
-      const corrections = values as Record<string, unknown>;
       try {
-        const updated = await patchExtraction(params.id!, corrections);
+        const updated = await patchExtraction(params.id!, values as Record<string, unknown>);
         setExtraction(updated);
         setSubmitError(null);
       } catch (e) {
@@ -156,7 +168,7 @@ export const ExtractionReview = () => {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              handleSubmit();
+              setConfirmOpen(true);
             }}
           >
             {flaggedFields.map((name) => (

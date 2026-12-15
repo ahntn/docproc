@@ -45,6 +45,11 @@ def health() -> dict:
 storage = SQLiteBackend()
 
 
+@app.get("/v1/extractions", response_model=list[ExtractionResponse])
+def list_extractions() -> list[ExtractionResponse]:
+    return [ExtractionResponse(**vars(r)) for r in storage.list_all()]
+
+
 @app.post("/v1/extractions", response_model=ExtractionResponse)
 async def create_extraction(file: UploadFile, schema_name: str):
     content = await file.read()

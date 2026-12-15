@@ -1,37 +1,40 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { type Extraction, uploadExtraction } from "../api/client";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { type Extraction, listExtractions, uploadExtraction } from "../api/client";
 
-type Props = {
-  extractions: Extraction[];
-  onUploaded: (e: Extraction) => void;
-};
+const EXTRACTIONS_KEY = ["extractions"] as const;
 
-export const ExtractionList = (props: Props) => {
-  const { extractions, onUploaded } = props;
+const flaggedCount = (fields: Record<string, unknown>) =>
+  Object.keys(fields).filter((k) => k.endsWith("__needs_review") && fields[k] === true).length;
+
+export const ExtractionList = () => {
+  const queryClient = useQueryClient();
+  const { data: extractions = [], isError } = useQuery<Extraction[]>({
+    queryKey: EXTRACTIONS_KEY,
+    queryFn: listExtractions,
+  });
+
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const handleUpload = async () => {
     if (!file) {
       return;
     }
     setLoading(true);
-    setError(null);
+    setUploadError(null);
     try {
-      const result = await uploadExtraction(file, "invoice");
-      onUploaded(result);
+      await uploadExtraction(file, "invoice");
+      await queryClient.invalidateQueries({ queryKey: EXTRACTIONS_KEY });
       setFile(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed");
+      setUploadError(e instanceof Error ? e.message : "Upload failed");
     } finally {
       setLoading(false);
     }
   };
-
-  const flaggedCount = (fields: Record<string, unknown>) =>
-    Object.keys(fields).filter((k) => k.endsWith("__needs_review") && fields[k] === true).length;
 
   return (
     <main className="page">
@@ -49,8 +52,10 @@ export const ExtractionList = (props: Props) => {
             {loading ? "Processing…" : "Extract"}
           </button>
         </div>
-        {error && <p className="error">{error}</p>}
+        {uploadError && <p className="error">{uploadError}</p>}
       </section>
+
+      {isError && <p className="error">Could not load extractions.</p>}
 
       {extractions.length === 0 ? (
         <p className="empty">No extractions yet. Upload a document to get started.</p>

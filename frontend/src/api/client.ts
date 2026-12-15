@@ -9,8 +9,11 @@ export type Extraction = {
 };
 
 export const listExtractions = async (): Promise<Extraction[]> => {
-  // No list endpoint yet — return empty; we'll extend later
-  return [];
+  const res = await fetch(`${BASE}/v1/extractions`);
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`);
+  }
+  return res.json() as Promise<Extraction[]>;
 };
 
 export const getExtraction = async (id: string): Promise<Extraction> => {

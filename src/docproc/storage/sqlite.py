@@ -42,6 +42,18 @@ class SQLiteBackend:
             fields=json.loads(row[3]), created_at=row[4]
         )
 
+    def list_all(self) -> list[Extraction]:
+        with sqlite3.connect(self.path) as conn:
+            rows = conn.execute(
+                "SELECT id, schema_name, filename, fields, created_at "
+                "FROM extractions ORDER BY created_at DESC"
+            ).fetchall()
+        return [
+            Extraction(id=r[0], schema_name=r[1], filename=r[2],
+                       fields=json.loads(r[3]), created_at=r[4])
+            for r in rows
+        ]
+
     def update(self, id: str, corrections: dict) -> Extraction | None:
         existing = self.get(id)
         if existing is None:
