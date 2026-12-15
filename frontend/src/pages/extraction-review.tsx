@@ -65,6 +65,80 @@ const ConfirmModal = (props: ConfirmProps) => {
   );
 };
 
+// ---- Correction form (only mounts when extraction is loaded) -----------------
+
+type CorrectionFormProps = {
+  extraction: Extraction;
+  flaggedFields: string[];
+  onSaved: (updated: Extraction) => void;
+};
+
+const CorrectionForm = (props: CorrectionFormProps) => {
+  const { extraction, flaggedFields, onSaved } = props;
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const formDefinition = useMemo(
+    () =>
+      object(
+        Object.fromEntries(
+          flaggedFields.map((name) => [
+            name,
+            field({ default: String(extraction.fields[name] ?? "") }),
+          ]),
+        ),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+
+  const form = useForm(formDefinition);
+  const submission = useSubmission(form);
+
+  const handleConfirm = () => {
+    setConfirmOpen(false);
+    form.submit(async (values) => {
+      try {
+        const updated = await patchExtraction(extraction.id, values as Record<string, unknown>);
+        onSaved(updated);
+        setSubmitError(null);
+      } catch (e) {
+        setSubmitError(e instanceof Error ? e.message : "Submit failed");
+      }
+    });
+  };
+
+  return (
+    <section className="review-section">
+      <h2>Fields needing review</h2>
+      <form onSubmit={(e) => { e.preventDefault(); setConfirmOpen(true); }}>
+        {flaggedFields.map((name) => (
+          <FieldRow
+            key={name}
+            label={name}
+            currentValue={extraction.fields[name]}
+            needsReview={true}
+            reason={String(extraction.fields[`${name}__reason`] ?? "")}
+            node={form.child(name)}
+          />
+        ))}
+        {submitError && <p className="error">{submitError}</p>}
+        <button
+          type="submit"
+          disabled={submission.status === "submitting" || submission.status === "validating"}
+        >
+          {submission.status === "submitting" ? "Saving…" : "Submit corrections"}
+        </button>
+      </form>
+      <ConfirmModal
+        isOpen={confirmOpen}
+        onConfirm={handleConfirm}
+        onCancel={() => setConfirmOpen(false)}
+      />
+    </section>
+  );
+};
+
 // ---- Review page -------------------------------------------------------------
 
 export const ExtractionReview = () => {
@@ -72,8 +146,6 @@ export const ExtractionReview = () => {
   const navigate = useNavigate();
   const [extraction, setExtraction] = useState<Extraction | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!params.id) {
@@ -84,47 +156,6 @@ export const ExtractionReview = () => {
       .catch((e: unknown) => setLoadError(e instanceof Error ? e.message : "Load failed"));
   }, [params.id]);
 
-  const flaggedFields = useMemo(
-    () =>
-      extraction
-        ? Object.keys(extraction.fields)
-            .filter((k) => k.endsWith("__needs_review") && extraction.fields[k] === true)
-            .map((k) => k.replace("__needs_review", ""))
-        : [],
-    [extraction],
-  );
-
-  const formDefinition = useMemo(
-    () =>
-      object(
-        Object.fromEntries(
-          flaggedFields.map((name) => [
-            name,
-            field({ default: String(extraction?.fields[name] ?? "") }),
-          ]),
-        ),
-      ),
-    // Only rebuild when the set of flagged fields changes (extraction identity, not deep fields).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [flaggedFields.join(","), extraction?.id],
-  );
-
-  const form = useForm(formDefinition);
-  const submission = useSubmission(form);
-
-  const handleConfirm = () => {
-    setConfirmOpen(false);
-    form.submit(async (values) => {
-      try {
-        const updated = await patchExtraction(params.id!, values as Record<string, unknown>);
-        setExtraction(updated);
-        setSubmitError(null);
-      } catch (e) {
-        setSubmitError(e instanceof Error ? e.message : "Submit failed");
-      }
-    });
-  };
-
   if (loadError) {
     return <main className="page"><p className="error">{loadError}</p></main>;
   }
@@ -132,6 +163,10 @@ export const ExtractionReview = () => {
   if (!extraction) {
     return <main className="page"><p>Loading…</p></main>;
   }
+
+  const flaggedFields = Object.keys(extraction.fields)
+    .filter((k) => k.endsWith("__needs_review") && extraction.fields[k] === true)
+    .map((k) => k.replace("__needs_review", ""));
 
   const plainFields = Object.entries(extraction.fields).filter(
     ([k]) => !k.endsWith("__needs_review") && !k.endsWith("__reason") && k !== "line_items",
@@ -162,45 +197,16 @@ export const ExtractionReview = () => {
         </dl>
       </section>
 
-      {flaggedFields.length > 0 && (
-        <section className="review-section">
-          <h2>Fields needing review</h2>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setConfirmOpen(true);
-            }}
-          >
-            {flaggedFields.map((name) => (
-              <FieldRow
-                key={name}
-                label={name}
-                currentValue={extraction.fields[name]}
-                needsReview={true}
-                reason={String(extraction.fields[`${name}__reason`] ?? "")}
-                node={form.child(name)}
-              />
-            ))}
-            {submitError && <p className="error">{submitError}</p>}
-            <button
-              type="submit"
-              disabled={submission.status === "submitting" || submission.status === "validating"}
-            >
-              {submission.status === "submitting" ? "Saving…" : "Submit corrections"}
-            </button>
-          </form>
-        </section>
-      )}
-
-      {flaggedFields.length === 0 && (
+      {flaggedFields.length > 0 ? (
+        <CorrectionForm
+          key={extraction.id}
+          extraction={extraction}
+          flaggedFields={flaggedFields}
+          onSaved={setExtraction}
+        />
+      ) : (
         <p className="all-clear">✓ All fields passed validation.</p>
       )}
-
-      <ConfirmModal
-        isOpen={confirmOpen}
-        onConfirm={handleConfirm}
-        onCancel={() => setConfirmOpen(false)}
-      />
     </main>
   );
 };
