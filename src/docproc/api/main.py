@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from docproc.extraction.extractor import extract
+from docproc.extraction.extractor import extract, run_checks
 from docproc.extraction.schema_loader import load_schema
 from docproc.extraction.text import extract_text, extract_text_pdf
 from docproc.providers.ollama import OllamaProvider
@@ -92,9 +92,20 @@ def get_extraction(id: str):
 
 @app.patch("/v1/extractions/{id}", response_model=ExtractionResponse)
 def update_extraction(id: str, body: CorrectionRequest):
-    update = storage.update(id, body.corrections)
+    record = storage.update(id, body.corrections)
 
-    if update is None:
+    if record is None:
         raise HTTPException(status_code=404, detail="Extraction not found")
 
-    return ExtractionResponse(**vars(update))
+    checked_fields = {k for k in record.fields if k.endswith("__needs_review")}
+    for flag_key in checked_fields:
+        field_name = flag_key.replace("__needs_review", "")
+        record.fields[f"{field_name}__needs_review"] = False
+        record.fields[f"{field_name}__reason"] = ""
+    checks = run_checks(record.fields)
+    for field_name, result in checks.items():
+        record.fields[f"{field_name}__needs_review"] = result.needs_review
+        record.fields[f"{field_name}__reason"] = result.reason
+    storage.update(id, record.fields)
+
+    return ExtractionResponse(**vars(record))
