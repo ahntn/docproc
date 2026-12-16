@@ -15,6 +15,7 @@ def run_checks(fields: dict) -> dict[str, FieldResult]:
 
     return results
 
+
 def extract(text: str, schema: DocumentSchema, provider: LLMProvider) -> dict:
     # 1. First attempt
     fields = provider.extract(text, schema)
@@ -23,9 +24,7 @@ def extract(text: str, schema: DocumentSchema, provider: LLMProvider) -> dict:
     # 2. If any field needs review, retry once with error feedback
     flagged = {k: v for k, v in checks.items() if v.needs_review}
     if flagged:
-        feedback = "\n".join(
-            f"- {k}: {v.reason}" for k, v in flagged.items()
-        )
+        feedback = "\n".join(f"- {k}: {v.reason}" for k, v in flagged.items())
 
         fields = provider.extract(f"{text}\n\nCorrection needed:\n{feedback}", schema)
         checks = run_checks(fields)

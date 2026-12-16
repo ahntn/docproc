@@ -1,4 +1,3 @@
-from docproc.validation.checks import check_dates_are_valid
 from docproc.validation.checks import check_dates_are_valid, check_line_items_sum
 
 

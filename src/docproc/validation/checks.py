@@ -24,17 +24,19 @@ def check_dates_are_valid(fields: dict) -> dict[str, FieldResult]:
             date.fromisoformat(value)
             results[field_name] = FieldResult(value=value)
         except ValueError:
-            results[field_name] = FieldResult(value=value, confidence=0.0, needs_review=True, reason="Invalid date")
+            results[field_name] = FieldResult(
+                value=value, confidence=0.0, needs_review=True, reason="Invalid date"
+            )
 
     return results
 
 
 def check_line_items_sum(fields: dict) -> dict[str, FieldResult]:
     """
-        If line_items and total_amount are both present,
-        verify that sum of line_items[].subtotal == total_amount.
-        If they don't match, mark total_amount needs_review.
-        """
+    If line_items and total_amount are both present,
+    verify that sum of line_items[].subtotal == total_amount.
+    If they don't match, mark total_amount needs_review.
+    """
     results = {}
     line_items = fields.get("line_items")
     total_amount = fields.get("total_amount")
@@ -49,13 +51,15 @@ def check_line_items_sum(fields: dict) -> dict[str, FieldResult]:
             )
             if abs(total_float - sub_total) > 0.01:
                 results["total_amount"] = FieldResult(
-                    value=total_amount, needs_review=True,
-                    reason="Line items do not sum to total"
+                    value=total_amount,
+                    needs_review=True,
+                    reason="Line items do not sum to total",
                 )
         except (TypeError, ValueError):
             results["total_amount"] = FieldResult(
-                value=total_amount, needs_review=True,
-                reason="Could not validate total (type error)"
+                value=total_amount,
+                needs_review=True,
+                reason="Could not validate total (type error)",
             )
 
     return results

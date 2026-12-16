@@ -14,8 +14,7 @@ class OllamaProvider:
 
     def extract(self, text: str, schema: DocumentSchema) -> dict:
         field_list = "\n".join(
-            f"- {f.name} ({f.type}): {f.description}"
-            for f in schema.fields
+            f"- {f.name} ({f.type}): {f.description}" for f in schema.fields
         )
 
         prompt = f"Extract the following fields from the document as JSON:\n{field_list}\n\nDocument:\n{text}"
@@ -30,5 +29,3 @@ class OllamaProvider:
         result_text = response.choices[0].message.content
 
         return json.loads(result_text)
-
-

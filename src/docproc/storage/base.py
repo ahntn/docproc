@@ -10,6 +10,7 @@ class Extraction:
     fields: dict
     created_at: str
 
+
 class StorageBackend(Protocol):
     def save(self, extraction: Extraction) -> None: ...
     def get(self, id: str) -> Extraction | None: ...

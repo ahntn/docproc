@@ -1,6 +1,7 @@
 from docproc.extraction.schema_loader import load_schema
 from docproc.providers.fake import FakeProvider
 
+
 def test_fake_provider():
     schema = load_schema("invoice")
 

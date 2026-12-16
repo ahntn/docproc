@@ -25,21 +25,30 @@ class SQLiteBackend:
         with sqlite3.connect(self.path) as conn:
             conn.execute(
                 "INSERT INTO extractions VALUES (?, ?, ?, ?, ?)",
-                (extraction.id, extraction.schema_name, extraction.filename,
-                 json.dumps(extraction.fields), extraction.created_at)
+                (
+                    extraction.id,
+                    extraction.schema_name,
+                    extraction.filename,
+                    json.dumps(extraction.fields),
+                    extraction.created_at,
+                ),
             )
 
     def get(self, id: str) -> Extraction | None:
         with sqlite3.connect(self.path) as conn:
             row = conn.execute(
                 "SELECT id, schema_name, filename, fields, created_at "
-                "FROM extractions WHERE id = ?", (id,)
+                "FROM extractions WHERE id = ?",
+                (id,),
             ).fetchone()
         if row is None:
             return None
         return Extraction(
-            id=row[0], schema_name=row[1], filename=row[2],
-            fields=json.loads(row[3]), created_at=row[4]
+            id=row[0],
+            schema_name=row[1],
+            filename=row[2],
+            fields=json.loads(row[3]),
+            created_at=row[4],
         )
 
     def list_all(self) -> list[Extraction]:
@@ -49,8 +58,13 @@ class SQLiteBackend:
                 "FROM extractions ORDER BY created_at DESC"
             ).fetchall()
         return [
-            Extraction(id=r[0], schema_name=r[1], filename=r[2],
-                       fields=json.loads(r[3]), created_at=r[4])
+            Extraction(
+                id=r[0],
+                schema_name=r[1],
+                filename=r[2],
+                fields=json.loads(r[3]),
+                created_at=r[4],
+            )
             for r in rows
         ]
 
@@ -62,6 +76,6 @@ class SQLiteBackend:
         with sqlite3.connect(self.path) as conn:
             conn.execute(
                 "UPDATE extractions SET fields = ? WHERE id = ?",
-                (json.dumps(existing.fields), id)
+                (json.dumps(existing.fields), id),
             )
         return existing

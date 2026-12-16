@@ -1,3 +1,4 @@
+import os
 import tempfile
 import uuid
 from datetime import UTC, datetime
@@ -42,7 +43,6 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-import os
 storage = SQLiteBackend(path=os.environ.get("DB_PATH", "extractions.db"))
 
 

@@ -10,8 +10,13 @@ def init_db(path: Path) -> SQLiteBackend:
 
 def test_save_and_get(tmp_path: Path):
     id = "uid"
-    data = Extraction(id=id, schema_name="sample", filename="sample.docx", fields={"fieldA": "A", "fieldB": "B"},
-                      created_at="2024-01-15T00:00:00")
+    data = Extraction(
+        id=id,
+        schema_name="sample",
+        filename="sample.docx",
+        fields={"fieldA": "A", "fieldB": "B"},
+        created_at="2024-01-15T00:00:00",
+    )
 
     backend = init_db(tmp_path)
     backend.save(data)
@@ -31,8 +36,13 @@ def test_update_merges_corrections(tmp_path: Path):
     backend = init_db(tmp_path)
 
     id = "uid"
-    data = Extraction(id=id, schema_name="sample", filename="sample.docx", fields={"fieldA": "A", "fieldB": "B"},
-                      created_at="2024-01-15T00:00:00")
+    data = Extraction(
+        id=id,
+        schema_name="sample",
+        filename="sample.docx",
+        fields={"fieldA": "A", "fieldB": "B"},
+        created_at="2024-01-15T00:00:00",
+    )
 
     backend.save(data)
 

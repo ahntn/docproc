@@ -26,6 +26,26 @@
       }
     },
     "/v1/extractions": {
+      "get": {
+        "summary": "List Extractions",
+        "operationId": "list_extractions_v1_extractions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExtractionResponse"
+                  },
+                  "title": "Response List Extractions V1 Extractions Get"
+                }
+              }
+            }
+          }
+        }
+      },
       "post": {
         "summary": "Create Extraction",
         "operationId": "create_extraction_v1_extractions_post",

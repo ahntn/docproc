@@ -1,8 +1,7 @@
 from docx import Document
 from fpdf import FPDF
 
-from docproc.extraction.text import extract_text
-from docproc.extraction.text import extract_text_pdf
+from docproc.extraction.text import extract_text, extract_text_pdf
 
 
 def test_extract_text_from_docx(tmp_path):
@@ -13,6 +12,7 @@ def test_extract_text_from_docx(tmp_path):
     result = extract_text(tmp_path / "sample.docx")
 
     assert "Hello" in result
+
 
 def test_extract_text_from_pdf(tmp_path):
     pdf = FPDF()

@@ -1,5 +1,5 @@
-from docproc.extraction.schema_loader import load_schema, DocumentSchema
 from docproc.extraction.extractor import extract
+from docproc.extraction.schema_loader import DocumentSchema, load_schema
 from docproc.providers.fake import FakeProvider
 
 
