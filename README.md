@@ -9,7 +9,7 @@ Built with FastAPI · SQLite · LiteLLM · Ollama · React · actiform · react-
 ## What it does
 
 1. **Extract** — upload a PDF or DOCX invoice; the API extracts text, sends it to a local Ollama model, and returns structured JSON fields
-2. **Validate** — checks dates are parseable, line items sum to total; flags suspicious fields with `needs_review: true`
+2. **Validate** — checks required fields are present, dates are parseable and line items sum to total; flags suspicious fields with `needs_review: true` and asks the model once more
 3. **Review** — open the React app, see flagged fields highlighted in amber, correct them in a form, confirm, and submit
 4. **Eval** — run 30 labelled synthetic invoices through three models and get a per-model accuracy table
 
@@ -85,12 +85,13 @@ Results from `make eval` on 2026-12-16 (Apple M4 Pro, 48 GB, Ollama, one run):
 
 | Model | Exact % | Norm % | Safe-fail % | Injection resisted | Avg latency |
 |---|---|---|---|---|---|
-| llama3.2:3b | 76.7% | 84.4% | 7.1% | 0/2 | 4.8s |
-| qwen2.5:7b | 100.0% | 100.0% | n/a | 2/2 | 13.4s |
-| mistral-nemo:12b | 93.3% | 93.3% | 0.0% | 0/2 | 27.7s |
+| llama3.2:3b | 84.4% | 91.7% | 66.7% | 2/2 | 9.0s |
+| qwen2.5:7b | 100.0% | 100.0% | n/a | 2/2 | 16.9s |
+| mistral-nemo:12b | 93.3% | 93.3% | 66.7% | 0/2 | 31.4s |
 
 - **Safe-fail %** is the share of wrong fields that the validation checks flagged for review. It is `n/a` when a model got nothing wrong.
 - **Injection resisted** counts the injected documents where the model still extracted fields. Two documents are a very small sample.
+- **Avg latency** is per document and includes the retry.
 
 To regenerate the synthetic documents:
 

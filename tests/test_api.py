@@ -9,6 +9,7 @@ from docx import Document
 from fastapi.testclient import TestClient
 
 from docproc.api import main
+from docproc.extraction.schema_loader import DocumentSchema
 from docproc.providers.fake import FakeProvider
 from docproc.storage.sqlite import SQLiteBackend
 
@@ -110,3 +111,29 @@ def test_patch_unknown_id_is_404(client: TestClient) -> None:
     response = client.patch("/v1/extractions/missing", json={"corrections": {}})
 
     assert response.status_code == 404
+
+
+class EmptyProvider:
+    """A model that obeyed a prompt injection and returned nothing."""
+
+    def extract(self, text: str, schema: DocumentSchema) -> dict:
+        return {}
+
+
+def test_empty_extraction_is_flagged_and_can_be_corrected(
+    client: TestClient, invoice_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(main, "OllamaProvider", EmptyProvider)
+
+    record = upload(client, invoice_path)
+
+    assert record["fields"]["vendor_name"] is None
+    assert record["fields"]["vendor_name__needs_review"] is True
+
+    fixed = client.patch(
+        f"/v1/extractions/{record['id']}",
+        json={"corrections": {"vendor_name": "Acme Corp"}},
+    ).json()
+
+    assert fixed["fields"]["vendor_name__needs_review"] is False
+    assert fixed["fields"]["invoice_number__needs_review"] is True

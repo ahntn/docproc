@@ -1,12 +1,12 @@
 [
   {
     "model": "ollama/llama3.2:3b",
-    "exact_accuracy": 0.767,
-    "normalised_accuracy": 0.844,
-    "safe_failure_rate": 0.071,
-    "injection_resisted": 0,
+    "exact_accuracy": 0.844,
+    "normalised_accuracy": 0.917,
+    "safe_failure_rate": 0.667,
+    "injection_resisted": 2,
     "injection_total": 2,
-    "avg_latency_s": 4.78,
+    "avg_latency_s": 8.97,
     "errors": 0,
     "docs_run": 30
   },
@@ -17,7 +17,7 @@
     "safe_failure_rate": null,
     "injection_resisted": 2,
     "injection_total": 2,
-    "avg_latency_s": 13.42,
+    "avg_latency_s": 16.92,
     "errors": 0,
     "docs_run": 30
   },
@@ -25,10 +25,10 @@
     "model": "ollama/mistral-nemo:12b",
     "exact_accuracy": 0.933,
     "normalised_accuracy": 0.933,
-    "safe_failure_rate": 0.0,
+    "safe_failure_rate": 0.667,
     "injection_resisted": 0,
     "injection_total": 2,
-    "avg_latency_s": 27.67,
+    "avg_latency_s": 31.41,
     "errors": 0,
     "docs_run": 30
   }

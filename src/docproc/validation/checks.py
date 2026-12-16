@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from datetime import date
 
+from docproc.extraction.schema_loader import DocumentSchema
+
 
 @dataclass
 class FieldResult:
@@ -63,3 +65,19 @@ def check_line_items_sum(fields: dict) -> dict[str, FieldResult]:
             )
 
     return results
+
+
+def check_required_fields(
+    fields: dict, schema: DocumentSchema
+) -> dict[str, FieldResult]:
+    """Flag every required field that is absent or empty. Zero counts as a value."""
+    return {
+        field.name: FieldResult(
+            value=None,
+            confidence=0.0,
+            needs_review=True,
+            reason="Missing required field",
+        )
+        for field in schema.fields
+        if field.required and fields.get(field.name) in (None, "")
+    }

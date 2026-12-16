@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from docproc.extraction.extractor import extract, run_checks
+from docproc.extraction.extractor import extract, merge_checks, run_checks
 from docproc.extraction.schema_loader import load_schema
 from docproc.extraction.text import extract_text, extract_text_pdf
 from docproc.providers.ollama import OllamaProvider
@@ -103,10 +103,8 @@ def update_extraction(id: str, body: CorrectionRequest):
         field_name = flag_key.replace("__needs_review", "")
         record.fields[f"{field_name}__needs_review"] = False
         record.fields[f"{field_name}__reason"] = ""
-    checks = run_checks(record.fields)
-    for field_name, result in checks.items():
-        record.fields[f"{field_name}__needs_review"] = result.needs_review
-        record.fields[f"{field_name}__reason"] = result.reason
+    schema = load_schema(record.schema_name)
+    merge_checks(record.fields, run_checks(record.fields, schema))
     storage.update(id, record.fields)
 
     return ExtractionResponse(**vars(record))
