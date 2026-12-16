@@ -2,7 +2,7 @@ services:
   api:
     build: .
     ports:
-      - "8000:8000"
+      - "${API_PORT:-8000}:8000"
     volumes:
       - db-data:/app/data
     environment:
@@ -13,11 +13,13 @@ services:
       - "host.docker.internal:host-gateway"
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        # Vite writes this into the JavaScript at build time, so it is a build argument
+        - VITE_API_URL=http://localhost:${API_PORT:-8000}
     ports:
       - "5173:80"
-    environment:
-      - VITE_API_URL=http://localhost:8000
     depends_on:
       - api
 

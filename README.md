@@ -83,7 +83,13 @@ docker compose up --build
 - API: `http://localhost:8000`
 - UI: `http://localhost:5173`
 
-Ollama must be running on the host machine; the compose file routes to it via `host.docker.internal`. The Docker setup has not been tested yet.
+Ollama must be running on the host machine; the compose file routes to it via `host.docker.internal`. Tested on macOS with OrbStack; not tested on Linux.
+
+If port 8000 is already in use, pick another one for the API:
+
+```bash
+API_PORT=8010 docker compose up --build
+```
 
 ---
 
