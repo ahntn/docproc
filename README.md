@@ -33,7 +33,7 @@ Built with FastAPI · SQLite · LiteLLM · Ollama · React · actiform · react-
 
 ## Prerequisites
 
-- Python 3.12+ and [`uv`](https://docs.astral.sh/uv/)
+- Python 3.13+ and [`uv`](https://docs.astral.sh/uv/)
 - Node 22+ and npm
 - [Ollama](https://ollama.ai) running locally with at least one model pulled
 
