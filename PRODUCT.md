@@ -39,7 +39,7 @@ No existing brand. Clean slate — choose a direction that fits a developer-faci
 ## Evidence on Hand
 
 - 30 synthetic invoices with ground truth JSON at evals/documents/invoices/
-- Eval results: qwen2.5:7b 100% exact accuracy, llama3.2:3b 85.6%, mistral-nemo:12b 93.3%
+- Eval results: the table in README.md, produced by `make eval`
 - Working React UI at frontend/src/
 
 ## Product Principles
