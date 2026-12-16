@@ -136,7 +136,7 @@ evals/
   documents/    30 synthetic invoices (PDF + DOCX) with ground truth JSON
   generate_docs.py
   run.py        Eval harness
-tests/         Pytest suite (uses a fake model)
+tests/          Pytest suite (uses a fake model)
 docs/adr/       Architecture decision records
 ```
 
