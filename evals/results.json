@@ -1,10 +1,12 @@
 [
   {
     "model": "ollama/llama3.2:3b",
-    "exact_accuracy": 0.856,
-    "normalised_accuracy": 0.894,
-    "safe_failure_rate": 0.053,
-    "avg_latency_s": 3.2,
+    "exact_accuracy": 0.767,
+    "normalised_accuracy": 0.844,
+    "safe_failure_rate": 0.071,
+    "injection_resisted": 0,
+    "injection_total": 2,
+    "avg_latency_s": 4.78,
     "errors": 0,
     "docs_run": 30
   },
@@ -12,8 +14,10 @@
     "model": "ollama/qwen2.5:7b",
     "exact_accuracy": 1.0,
     "normalised_accuracy": 1.0,
-    "safe_failure_rate": 1.0,
-    "avg_latency_s": 6.35,
+    "safe_failure_rate": null,
+    "injection_resisted": 2,
+    "injection_total": 2,
+    "avg_latency_s": 13.42,
     "errors": 0,
     "docs_run": 30
   },
@@ -22,7 +26,9 @@
     "exact_accuracy": 0.933,
     "normalised_accuracy": 0.933,
     "safe_failure_rate": 0.0,
-    "avg_latency_s": 13.05,
+    "injection_resisted": 0,
+    "injection_total": 2,
+    "avg_latency_s": 27.67,
     "errors": 0,
     "docs_run": 30
   }

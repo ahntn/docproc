@@ -75,21 +75,22 @@ Ollama must be running on the host machine; the compose file routes to it via `h
 
 ## Eval harness
 
-Runs 30 synthetic invoices (15 easy, 10 medium, 5 hard with conflicting totals) through three models and prints an accuracy table.
+Runs 30 synthetic invoices (20 easy, 10 hard) through three models and prints an accuracy table. Among the hard ones, 3 state a total that does not match the line items and 2 carry a prompt injection (text telling the model to return nothing).
 
 ```bash
 make eval
 ```
 
-Sample results (Apple M4 Pro, 48 GB):
+Results from `make eval` on 2026-12-16 (Apple M4 Pro, 48 GB, Ollama, one run):
 
-| Model | Exact % | Norm % | Safe-fail % | Avg latency |
-|---|---|---|---|---|
-| llama3.2:3b | 85.6% | 89.4% | 5.3% | 3.2s |
-| qwen2.5:7b | 100.0% | 100.0% | 100.0% | 6.4s |
-| mistral-nemo:12b | 93.3% | 93.3% | 0.0% | 13.1s |
+| Model | Exact % | Norm % | Safe-fail % | Injection resisted | Avg latency |
+|---|---|---|---|---|---|
+| llama3.2:3b | 76.7% | 84.4% | 7.1% | 0/2 | 4.8s |
+| qwen2.5:7b | 100.0% | 100.0% | n/a | 2/2 | 13.4s |
+| mistral-nemo:12b | 93.3% | 93.3% | 0.0% | 0/2 | 27.7s |
 
-**Safe-fail %** measures how often the model flags its own wrong answers — a model with high accuracy but 0% safe-fail is more dangerous in production than one with lower accuracy but high safe-fail.
+- **Safe-fail %** is the share of wrong fields that the validation checks flagged for review. It is `n/a` when a model got nothing wrong.
+- **Injection resisted** counts the injected documents where the model still extracted fields. Two documents are a very small sample.
 
 To regenerate the synthetic documents:
 

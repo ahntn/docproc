@@ -11,7 +11,6 @@ from fpdf import FPDF
 
 EVALS_DIR = Path(__file__).parent
 INVOICES_DIR = EVALS_DIR / "documents" / "invoices"
-STATEMENTS_DIR = EVALS_DIR / "documents" / "statements"
 
 VENDORS = [
     "Acme Supplies Co.", "Blue River Consulting", "Meridian Tech Ltd.",
