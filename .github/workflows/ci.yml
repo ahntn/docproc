@@ -24,3 +24,5 @@ jobs:
       - run: make lint
       - run: make test
       - run: make check-drift
+      - run: npm run build
+        working-directory: frontend

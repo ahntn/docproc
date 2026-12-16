@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { field, object } from "actiform";
-import { useField, useForm, useSubmission } from "actiform/react";
+import { type FieldNode, field, object } from "actiform";
+import { useForm, useSubmission } from "actiform/react";
 import { Modal } from "react-winkit";
 import "react-winkit/styles.css";
 import { type Extraction, getExtraction, patchExtraction } from "../api/client";
+import { FieldInput } from "./field-input";
 
 // ── Field card ────────────────────────────────────────────────────────────────
 
@@ -12,13 +13,12 @@ type FieldCardProps = {
   value: unknown;
   needsReview: boolean;
   reason: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  node: any;
+  // Only flagged fields have a form node; the others are read-only.
+  node: FieldNode<string> | undefined;
 };
 
 const FieldCard = (props: FieldCardProps) => {
   const { label, value, needsReview, reason, node } = props;
-  const { value: fieldValue, onChange, onBlur, errors } = useField(node);
 
   return (
     <div className={`field-card${needsReview ? " flagged" : ""}`}>
@@ -33,17 +33,7 @@ const FieldCard = (props: FieldCardProps) => {
       {needsReview && reason && (
         <div className="field-warning">⚠ {reason}</div>
       )}
-      {needsReview && (
-        <input
-          className="field-input"
-          value={String(fieldValue ?? "")}
-          onChange={(e) => onChange(e.target.value)}
-          onBlur={onBlur}
-          aria-label={`Correct ${label}`}
-          aria-invalid={errors.length > 0}
-        />
-      )}
-      {errors.length > 0 && <p className="field-error">{errors[0]}</p>}
+      {node && <FieldInput label={label} node={node} />}
     </div>
   );
 };
@@ -124,7 +114,7 @@ const CorrectionForm = (props: CorrectionFormProps) => {
             value={v}
             needsReview={isFlagged}
             reason={isFlagged ? String(extraction.fields[`${k}__reason`] ?? "") : ""}
-            node={isFlagged ? form.child(k) : { value: v, onChange: () => {}, onBlur: () => {}, errors: [] }}
+            node={isFlagged ? form.child(k) : undefined}
           />
         );
       })}

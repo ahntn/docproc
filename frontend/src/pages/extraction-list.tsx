@@ -55,8 +55,6 @@ export const ExtractionList = () => {
     }
   };
 
-  const openExtraction = extractions.find((e) => e.id === openId) ?? null;
-
   return (
     <>
       <nav className="topbar">
